@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# config_iris.yaml — Exemplo funcional para o dataset Iris
+#
+# COMO USAR:
+#   python scripts/gerar_demo_explicabilidade.py examples/config_iris.yaml
+#   python scripts/gerar_demo_pipeline.py examples/config_iris.yaml
+#
+# CAMINHOS: todos os caminhos abaixo são RELATIVOS a este arquivo config.yaml.
+#   Este arquivo está em: examples/config_iris.yaml
+#   "../../demo_assets/iris.csv" aponta para: demo_assets/iris.csv
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ─── Informações do Projeto ───────────────────────────────────────────────────
+project:
+  name: "iris"                                    # nome curto (sem espaços, usado no nome da pasta)
+  title: "Classificação de Espécies de Iris"      # título completo exibido na demo
+  description: >
+    Classificação de flores Iris em três espécies (setosa, versicolor, virginica)
+    usando Random Forest com explicabilidade SHAP e LIME.
+  author: "Seu Nome"                              # substitua pelo seu nome
+  institution: "HAILab - Universidade Federal de Goiás"
+  gitlab_repo: "https://gitlab.com/hailab"       # link para o repositório privado
+
+# ─── Dados ───────────────────────────────────────────────────────────────────
+data:
+  path: "../../demo_assets/iris.csv"              # relativo a este arquivo config
+  target_column: "target"                         # nome da coluna alvo
+  feature_columns:
+    - "sepal length (cm)"
+    - "sepal width (cm)"
+    - "petal length (cm)"
+    - "petal width (cm)"
+  class_names:
+    - "setosa"       # índice 0
+    - "versicolor"   # índice 1
+    - "virginica"    # índice 2
+
+# ─── Modelo ───────────────────────────────────────────────────────────────────
+model:
+  path: "../../demo_assets/modelo.pkl"            # relativo a este arquivo config
+  type: "RandomForest"
+  hyperparameters:
+    n_estimators: 100
+    max_depth: null                               # null = sem limite
+    random_state: 42
+
+# ─── Pré-processamento (usado na Demo de Pipeline) ────────────────────────────
+preprocessing:
+  normalization: "StandardScaler"                 # StandardScaler | MinMaxScaler | none
+
+# ─── Split (usado na Demo de Pipeline) ───────────────────────────────────────
+split:
+  test_size: 0.2
+  random_state: 42
+
+# ─── Deploy no Hugging Face (opcional) ───────────────────────────────────────
+deploy:
+  hf_space_explicabilidade: "hailab/iris-explicabilidade"
+  hf_space_pipeline: "hailab/iris-pipeline"

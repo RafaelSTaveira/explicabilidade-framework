@@ -1,0 +1,5 @@
+# Dependências necessárias para RODAR OS SCRIPTS DO FRAMEWORK
+# (não são as dependências das demos geradas — cada demo tem seu próprio requirements.txt)
+
+pyyaml>=6.0      # leitura dos arquivos config.yaml
+pandas>=2.0      # geração do CSV de amostra

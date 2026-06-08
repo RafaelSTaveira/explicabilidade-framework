@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Outputs temporários (gerados na execução do app)
+temp_outputs/*
+!temp_outputs/.gitkeep
+
+# Secrets
+.env
+.streamlit/secrets.toml

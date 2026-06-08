@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# config_absenteismo.yaml — Exemplo de referência para projeto de Absenteísmo
+#
+# Este arquivo mostra como configurar o framework para UM PROJETO DIFERENTE.
+# Substitua os valores pelos do seu projeto antes de usar.
+#
+# COMO USAR:
+#   python scripts/gerar_demo_explicabilidade.py examples/config_absenteismo.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+
+project:
+  name: "absenteismo"
+  title: "Predição de Absenteísmo no Trabalho"
+  description: >
+    Predição de ausências no trabalho com base em características do funcionário
+    e condições laborais, usando XGBoost com explicabilidade SHAP e LIME.
+  author: "Seu Nome"
+  institution: "HAILab - Universidade Federal de Goiás"
+  gitlab_repo: "https://gitlab.com/hailab/absenteismo"
+
+data:
+  # SUBSTITUA pelo caminho real do seu arquivo CSV
+  path: "/caminho/para/seu/projeto/data/absenteismo.csv"
+  target_column: "ausencia_binaria"               # coluna com 0=presente, 1=ausente
+  feature_columns:
+    - "idade"
+    - "distancia_km"
+    - "carga_horaria"
+    - "filhos"
+    - "educacao"
+  class_names:
+    - "Presente"
+    - "Ausente"
+
+model:
+  # SUBSTITUA pelo caminho real do modelo treinado
+  path: "/caminho/para/seu/projeto/models/modelo_absenteismo.pkl"
+  type: "XGBoost"                                 # RandomForest | XGBoost | LogisticRegression
+  hyperparameters:
+    n_estimators: 200
+    max_depth: 5
+    random_state: 42
+
+preprocessing:
+  normalization: "MinMaxScaler"
+
+split:
+  test_size: 0.3
+  random_state: 42
+
+deploy:
+  hf_space_explicabilidade: "hailab/absenteismo-explicabilidade"
+  hf_space_pipeline: "hailab/absenteismo-pipeline"
